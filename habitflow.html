@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HabitFlow – Build habits that stick</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #F472B6;
+    --pink-light: #FDF2F8;
+    --pink-mid: #FBCFE8;
+    --teal: #5EEAD4;
+    --teal-light: #F0FDFA;
+    --yellow: #FDE68A;
+    --yellow-light: #FFFBEB;
+    --blue: #93C5FD;
+    --blue-light: #EFF6FF;
+    --purple: #C4B5FD;
+    --purple-light: #F5F3FF;
+    --text-dark: #1E1B4B;
+    --text-mid: #4B5563;
+    --text-soft: #9CA3AF;
+    --white: #FFFFFF;
+    --bg: #FAFAFA;
+    --card-bg: #FFFFFF;
+    --border: #F3F4F6;
+    --radius-sm: 10px;
+    --radius: 16px;
+    --radius-lg: 24px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--pink); }
+
+  nav a {
+    text-decoration: none;
+    color: var(--text-mid);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-left: 2rem;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--text-dark); }
+
+  .nav-cta {
+    background: var(--text-dark) !important;
+    color: white !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.1s !important;
+  }
+
+  .nav-cta:hover { background: #312E81 !important; transform: translateY(-1px); }
+
+  .nav-links { display: flex; align-items: center; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 2rem 4rem;
+    background: linear-gradient(135deg, #FDF2F8 0%, #EFF6FF 40%, #F0FDFA 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,114,182,0.12) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(94,234,212,0.15) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border: 1px solid var(--pink-mid);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #BE185D;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--pink);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 1.25rem;
+    color: var(--text-dark);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pink);
+    text-decoration: underline;
+    text-decoration-color: rgba(244,114,182,0.3);
+    text-underline-offset: 4px;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    margin-bottom: 2rem;
+    max-width: 480px;
+    line-height: 1.8;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--text-dark);
+    color: white;
+    border: none;
+    padding: 0.875rem 2rem;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: #312E81; transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: white;
+    color: var(--text-dark);
+    border: 1.5px solid var(--border);
+    padding: 0.875rem 2rem;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { border-color: var(--text-dark); transform: translateY(-2px); }
+
+  .hero-trust {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+  }
+
+  .trust-avatars {
+    display: flex;
+    margin-right: 4px;
+  }
+
+  .trust-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid white;
+    margin-right: -8px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: white;
+  }
+
+  .ta1 { background: #F472B6; }
+  .ta2 { background: #5EEAD4; }
+  .ta3 { background: #93C5FD; }
+  .ta4 { background: #C4B5FD; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+  }
+
+  .tracker-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+    position: relative;
+    z-index: 2;
+  }
+
+  .tracker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .tracker-month {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .tracker-stats {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .stat-pill {
+    background: var(--pink-light);
+    color: #BE185D;
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .stat-pill.teal {
+    background: var(--teal-light);
+    color: #0F766E;
+  }
+
+  .mini-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 80px;
+    margin-bottom: 1.25rem;
+    padding: 8px 0;
+  }
+
+  .bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    min-height: 8px;
+    transition: height 0.3s ease;
+  }
+
+  .bar.w1 { background: #FBCFE8; height: 65%; }
+  .bar.w2 { background: #F9A8D4; height: 80%; }
+  .bar.w3 { background: #F472B6; height: 72%; }
+  .bar.w4 { background: #EC4899; height: 90%; }
+  .bar.w5 { background: #DB2777; height: 55%; }
+  .bar.t1 { background: #99F6E4; height: 70%; }
+  .bar.t2 { background: #5EEAD4; height: 85%; }
+  .bar.t3 { background: #2DD4BF; height: 60%; }
+  .bar.t4 { background: #14B8A6; height: 92%; }
+  .bar.t5 { background: #0D9488; height: 68%; }
+  .bar.y1 { background: #FDE68A; height: 75%; }
+  .bar.y2 { background: #FCD34D; height: 88%; }
+  .bar.y3 { background: #FBBF24; height: 64%; }
+  .bar.y4 { background: #F59E0B; height: 95%; }
+  .bar.y5 { background: #D97706; height: 72%; }
+  .bar.b1 { background: #BFDBFE; height: 78%; }
+  .bar.b2 { background: #93C5FD; height: 84%; }
+  .bar.b3 { background: #60A5FA; height: 70%; }
+  .bar.b4 { background: #3B82F6; height: 88%; }
+
+  .habit-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .habit-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .habit-name {
+    font-size: 0.7rem;
+    color: var(--text-mid);
+    width: 100px;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+
+  .habit-dots {
+    display: flex;
+    gap: 3px;
+    flex: 1;
+  }
+
+  .dot {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+  }
+
+  .dot.done { background: #F9A8D4; }
+  .dot.done.t { background: #5EEAD4; }
+  .dot.done.y { background: #FCD34D; }
+  .dot.done.b { background: #93C5FD; }
+  .dot.skip { background: #F3F4F6; }
+
+  .habit-pct {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text-mid);
+    width: 30px;
+    text-align: right;
+  }
+
+  .floating-badge {
+    position: absolute;
+    background: white;
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .fb-top {
+    top: -16px; right: -20px;
+    color: #0F766E;
+  }
+
+  .fb-bot {
+    bottom: -14px; left: -16px;
+    color: #7C3AED;
+  }
+
+  .fb-icon {
+    font-size: 1rem;
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-mid);
+    max-width: 520px;
+    line-height: 1.8;
+  }
+
+  /* FEATURES */
+  .features-section { background: white; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .feature-card {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+  }
+
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .fi-pink { background: var(--pink-light); }
+  .fi-teal { background: var(--teal-light); }
+  .fi-yellow { background: var(--yellow-light); }
+  .fi-purple { background: var(--purple-light); }
+  .fi-blue { background: var(--blue-light); }
+  .fi-green { background: #F0FDF4; }
+
+  .feature-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .feature-card p {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* HOW IT WORKS */
+  .how-section { background: var(--bg); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: calc(16.67% + 20px);
+    right: calc(16.67% + 20px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--pink-mid), var(--teal), var(--blue));
+  }
+
+  .step {
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 auto 1.25rem;
+    border: 2px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 1;
+  }
+
+  .sn1 { background: var(--pink-light); color: #BE185D; }
+  .sn2 { background: var(--teal-light); color: #0F766E; }
+  .sn3 { background: var(--blue-light); color: #1D4ED8; }
+
+  .step h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .step p {
+    font-size: 0.875rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* PRICING */
+  .pricing-section { background: white; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .pricing-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.25rem 2rem;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.08);
+  }
+
+  .pricing-card.featured {
+    background: var(--text-dark);
+    border-color: var(--text-dark);
+    color: white;
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pink);
+    color: white;
+    border-radius: 100px;
+    padding: 4px 16px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .plan-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 0.75rem;
+  }
+
+  .pricing-card.featured .plan-name { color: var(--pink-mid); }
+
+  .plan-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1.25rem;
+  }
+
+  .pricing-card.featured .plan-title { color: white; }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 0.5rem;
+  }
+
+  .price-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1;
+  }
+
+  .pricing-card.featured .price-main { color: white; }
+
+  .price-currency {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-mid);
+  }
+
+  .pricing-card.featured .price-currency { color: rgba(255,255,255,0.7); }
+
+  .price-mrp {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    text-decoration: line-through;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .pricing-card.featured .price-mrp { color: rgba(255,255,255,0.5); }
+
+  .price-save {
+    display: inline-block;
+    background: #DCFCE7;
+    color: #166534;
+    border-radius: 100px;
+    padding: 2px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .pricing-card.featured .price-save {
+    background: rgba(94, 234, 212, 0.2);
+    color: #5EEAD4;
+  }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.875rem;
+    color: var(--text-mid);
+    padding: 5px 0;
+  }
+
+  .pricing-card.featured .plan-features li { color: rgba(255,255,255,0.8); }
+
+  .check {
+    width: 18px; height: 18px;
+    background: #DCFCE7;
+    color: #166534;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 700;
+  }
+
+  .pricing-card.featured .check {
+    background: rgba(94,234,212,0.25);
+    color: #5EEAD4;
+  }
+
+  .btn-buy {
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-buy:hover { transform: translateY(-2px); opacity: 0.92; }
+
+  .btn-buy-dark {
+    background: white;
+    color: var(--text-dark);
+  }
+
+  .btn-buy-light {
+    background: var(--text-dark);
+    color: white;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--bg); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+  }
+
+  .stars {
+    color: #FBBF24;
+    font-size: 0.8rem;
+    margin-bottom: 0.875rem;
+    letter-spacing: 2px;
+  }
+
+  .testimonial-text {
+    font-size: 0.875rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .reviewer-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .reviewer-role {
+    font-size: 0.7rem;
+    color: var(--text-soft);
+  }
+
+  /* FAQ */
+  .faq-section { background: white; }
+
+  .faq-list {
+    max-width: 720px;
+    margin: 2.5rem auto 0;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.25rem 0;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    transition: color 0.2s;
+  }
+
+  .faq-q:hover { color: #BE185D; }
+
+  .faq-arrow {
+    font-size: 1rem;
+    color: var(--text-soft);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    font-size: 0.875rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+  }
+
+  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.25rem; }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #1E1B4B 100%);
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+
+  .cta-section .section-label { color: var(--pink-mid); }
+
+  .cta-section .section-title { color: white; }
+
+  .cta-section p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-cta-white {
+    background: white;
+    color: var(--text-dark);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-cta-white:hover { transform: translateY(-2px); }
+
+  .btn-cta-outline {
+    background: transparent;
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    padding: 0.9rem 2rem;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-cta-outline:hover { border-color: white; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark);
+    padding: 3rem 2rem 2rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+  }
+
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-logo span { color: var(--pink); }
+
+  .footer-tagline { font-size: 0.8rem; margin-top: 0.25rem; }
+
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.25rem; }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: white; }
+
+  .footer-bottom {
+    max-width: 1140px;
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    max-width: 440px;
+    width: 100%;
+    position: relative;
+    animation: slideUp 0.25s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.25rem; right: 1.25rem;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: var(--text-soft);
+    line-height: 1;
+    padding: 4px;
+  }
+
+  .modal-close:hover { color: var(--text-dark); }
+
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+  }
+
+  .modal-plan-badge {
+    display: inline-block;
+    background: var(--pink-light);
+    color: #BE185D;
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-price-display {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-price-label {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    font-weight: 500;
+  }
+
+  .modal-price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .modal-form label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    margin-top: 12px;
+  }
+
+  .modal-form label:first-child { margin-top: 0; }
+
+  .modal-form input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background: white;
+    transition: border-color 0.2s;
+    outline: none;
+    display: block;
+  }
+
+  .modal-form input:focus { border-color: var(--pink); }
+
+  .btn-pay {
+    width: 100%;
+    background: var(--text-dark);
+    color: white;
+    border: none;
+    padding: 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1.25rem;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-pay:hover { background: #312E81; transform: translateY(-1px); }
+
+  .btn-pay:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .modal-secure {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-soft);
+    margin-top: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  /* SUCCESS SCREEN */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 1rem 0;
+  }
+
+  .success-screen.active { display: block; }
+  .modal-form.hidden { display: none; }
+
+  .success-icon {
+    width: 64px; height: 64px;
+    background: #DCFCE7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 1.75rem;
+  }
+
+  .success-screen h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+  }
+
+  .success-screen p {
+    font-size: 0.875rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-visual { display: none; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .steps-grid::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .nav-links a:not(.nav-cta) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Habit<span>Flow</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#pricing" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Loved by 2,000+ habit builders
+      </div>
+      <h1>Build habits<br>that <em>actually</em><br>stick.</h1>
+      <p>A beautifully designed spreadsheet tracker with live charts, streak counters, and progress bars — built for people who want clarity, not complexity.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn-primary">Start tracking — ₹49</a>
+        <a href="#features" class="btn-secondary">See what's inside</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <div class="trust-avatar ta1">P</div>
+          <div class="trust-avatar ta2">R</div>
+          <div class="trust-avatar ta3">S</div>
+          <div class="trust-avatar ta4">A</div>
+        </div>
+        <span>2,000+ people building better habits</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="tracker-card">
+        <div class="tracker-header">
+          <span class="tracker-month">June 2026</span>
+          <div class="tracker-stats">
+            <span class="stat-pill">80.2% done</span>
+            <span class="stat-pill teal">🔥 12-day streak</span>
+          </div>
+        </div>
+        <div class="mini-chart">
+          <div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div><div class="bar w4"></div><div class="bar w5"></div>
+          <div class="bar t1"></div><div class="bar t2"></div><div class="bar t3"></div><div class="bar t4"></div><div class="bar t5"></div>
+          <div class="bar y1"></div><div class="bar y2"></div><div class="bar y3"></div><div class="bar y4"></div><div class="bar y5"></div>
+          <div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div><div class="bar b4"></div>
+        </div>
+        <div class="habit-rows">
+          <div class="habit-row">
+            <span class="habit-name">Morning walk</span>
+            <div class="habit-dots">
+              <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot skip"></div><div class="dot done"></div><div class="dot done"></div><div class="dot skip"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div>
+            </div>
+            <span class="habit-pct">80%</span>
+          </div>
+          <div class="habit-row">
+            <span class="habit-name">Read 10 pages</span>
+            <div class="habit-dots">
+              <div class="dot done t"></div><div class="dot done t"></div><div class="dot skip"></div><div class="dot done t"></div><div class="dot done t"></div><div class="dot done t"></div><div class="dot done t"></div><div class="dot done t"></div><div class="dot skip"></div><div class="dot done t"></div>
+            </div>
+            <span class="habit-pct">80%</span>
+          </div>
+          <div class="habit-row">
+            <span class="habit-name">Meditate</span>
+            <div class="habit-dots">
+              <div class="dot done y"></div><div class="dot done y"></div><div class="dot done y"></div><div class="dot done y"></div><div class="dot skip"></div><div class="dot done y"></div><div class="dot done y"></div><div class="dot done y"></div><div class="dot done y"></div><div class="dot done y"></div>
+            </div>
+            <span class="habit-pct">90%</span>
+          </div>
+          <div class="habit-row">
+            <span class="habit-name">Drink water</span>
+            <div class="habit-dots">
+              <div class="dot done b"></div><div class="dot done b"></div><div class="dot done b"></div><div class="dot done b"></div><div class="dot done b"></div><div class="dot done b"></div><div class="dot done b"></div><div class="dot skip"></div><div class="dot done b"></div><div class="dot done b"></div>
+            </div>
+            <span class="habit-pct">90%</span>
+          </div>
+        </div>
+      </div>
+      <div class="floating-badge fb-top">
+        <span class="fb-icon">📈</span>
+        <span>Progress auto-updates!</span>
+      </div>
+      <div class="floating-badge fb-bot">
+        <span class="fb-icon">🎯</span>
+        <span>Top habit: Meditate · 90%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-label">What you get</div>
+    <h2 class="section-title">Everything you need to<br>stay consistent</h2>
+    <p class="section-sub">No apps to download. No subscriptions. Just open your spreadsheet and start ticking.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon fi-pink">📊</div>
+        <h3>Live charts & progress bars</h3>
+        <p>Watch your weekly charts and daily progress bars update automatically as you check habits off. Visual dopamine, every day.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-teal">🔥</div>
+        <h3>Streak tracking</h3>
+        <p>See your current and longest streaks for every habit. Build momentum and never break the chain again.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-yellow">🎯</div>
+        <h3>Top 10 habits dashboard</h3>
+        <p>Your most consistent habits automatically rise to the top, with over-achievers highlighted so you can celebrate wins.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-purple">📅</div>
+        <h3>Weekly & monthly views</h3>
+        <p>Track up to 30 daily, 15 weekly, and 20 monthly habits. Each view updates instantly — no manual formulas needed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-blue">✍️</div>
+        <h3>Monthly reflection journal</h3>
+        <p>End each month with clarity. Add thoughts, photos, and gratitude notes alongside your progress data.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-green">♾️</div>
+        <h3>Reuse month after month</h3>
+        <p>Duplicate the tab for a new month and you're ready to go. Works for any month and year — forever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="container">
+    <div class="section-label">Setup in minutes</div>
+    <h2 class="section-title">Three steps to start</h2>
+    <p class="section-sub">No tech skills needed. If you can open a spreadsheet, you're already set.</p>
+
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num sn1">1</div>
+        <h3>Add your habits</h3>
+        <p>Enter up to 30 daily habits, set a goal for each, and personalise your tracker in minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num sn2">2</div>
+        <h3>Check them off daily</h3>
+        <p>Use the checkboxes throughout the month. Your charts, streaks, and totals update on their own.</p>
+      </div>
+      <div class="step">
+        <div class="step-num sn3">3</div>
+        <h3>Duplicate for next month</h3>
+        <p>When the month ends, copy the tab, change the date, and you're set for another 30 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="container" style="text-align: center;">
+    <div class="section-label">Simple pricing</div>
+    <h2 class="section-title">Pay once, use forever</h2>
+    <p class="section-sub" style="margin: 0 auto 0;">No recurring fees. No subscriptions. Own your tracker.</p>
+
+    <div class="pricing-grid">
+      <!-- Weekly -->
+      <div class="pricing-card">
+        <div class="plan-name">Weekly Tracker</div>
+        <div class="plan-title">Weekly<br>HabitFlow</div>
+        <span class="price-mrp">MRP ₹99</span>
+        <div class="price-row">
+          <span class="price-currency">₹</span>
+          <span class="price-main">49</span>
+        </div>
+        <span class="price-save">Save 50%</span>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Up to 15 weekly habits</li>
+          <li><span class="check">✓</span> Auto-updating progress bars</li>
+          <li><span class="check">✓</span> Color-changing weekly charts</li>
+          <li><span class="check">✓</span> Streak tracking</li>
+          <li><span class="check">✓</span> Google Sheets & Excel (M365)</li>
+          <li><span class="check">✓</span> Reusable month after month</li>
+        </ul>
+        <button class="btn-buy btn-buy-light" onclick="openCheckout('weekly')">
+          Get Weekly Tracker — ₹49
+        </button>
+      </div>
+
+      <!-- Monthly -->
+      <div class="pricing-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <div class="plan-name">Monthly Tracker</div>
+        <div class="plan-title">Full Monthly<br>HabitFlow</div>
+        <span class="price-mrp">MRP ₹199</span>
+        <div class="price-row">
+          <span class="price-currency">₹</span>
+          <span class="price-main">69</span>
+        </div>
+        <span class="price-save">Save 65%</span>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> 30 daily + 15 weekly + 20 monthly</li>
+          <li><span class="check">✓</span> Live charts across all views</li>
+          <li><span class="check">✓</span> Streaks — current & longest</li>
+          <li><span class="check">✓</span> Top 10 habits dashboard</li>
+          <li><span class="check">✓</span> Monthly reflection journal</li>
+          <li><span class="check">✓</span> Google Sheets & Excel (M365)</li>
+          <li><span class="check">✓</span> ADHD-friendly design</li>
+          <li><span class="check">✓</span> Reusable forever</li>
+        </ul>
+        <button class="btn-buy btn-buy-dark" onclick="openCheckout('monthly')">
+          Get Monthly Tracker — ₹69
+        </button>
+      </div>
+    </div>
+
+    <p style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-soft);">
+      🔒 Secure payment via Razorpay &nbsp;·&nbsp; Instant delivery to your email &nbsp;·&nbsp; Works on Google Sheets & Excel
+    </p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-label">Real stories</div>
+    <h2 class="section-title">People love HabitFlow</h2>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I've tried every habit app out there and nothing stuck. This spreadsheet is different — seeing the coloured bars fill up every day actually motivates me to not break the streak."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: #F472B6;">PR</div>
+          <div>
+            <div class="reviewer-name">Priya R.</div>
+            <div class="reviewer-role">Bangalore · Student</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Super clean, super simple. I set it up in 15 minutes and have been using it for 3 months now. The monthly reflection section is a nice touch — helps me see patterns."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: #5EEAD4;">AM</div>
+          <div>
+            <div class="reviewer-name">Arjun M.</div>
+            <div class="reviewer-role">Chennai · Freelancer</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"As someone with ADHD, seeing my progress visually is everything. The colour-coded bars and streaks make it actually fun to open every morning. Worth every rupee."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: #C4B5FD;">SK</div>
+          <div>
+            <div class="reviewer-name">Sneha K.</div>
+            <div class="reviewer-role">Mumbai · Working professional</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container" style="text-align: center;">
+    <div class="section-label">Questions</div>
+    <h2 class="section-title">Frequently asked</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do I need to pay every month?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">No — this is a one-time purchase. Pay once and use the tracker forever. Just duplicate the tab each month and you're set for life.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Which apps does this work with?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">HabitFlow works with Google Sheets (free) and Microsoft Excel 365. Older versions of Excel may have limited functionality. Setup is recommended on a desktop or laptop.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I get the tracker after paying?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">After payment, the download link is sent to your email instantly. You'll also find a setup video to get you started in minutes.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What's the difference between weekly and monthly?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">The Weekly tracker covers up to 15 weekly habits with progress bars and charts. The Monthly tracker is the full version — 30 daily + 15 weekly + 20 monthly habits, streaks, a top-10 dashboard, reflection journal, and ADHD-friendly design.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I use this on my phone?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Yes! You can check off habits on your phone using the Google Sheets or Excel app. Full setup is recommended on a desktop first, though.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is payment secure?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Absolutely. All payments are processed by Razorpay, one of India's most trusted payment gateways. Your card and UPI details are never stored on our servers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label">Start today</div>
+    <h2 class="section-title">Your best habits start now.</h2>
+    <p>Join thousands building consistent, intentional routines — one checkbox at a time.</p>
+    <div class="cta-buttons">
+      <button class="btn-cta-white" onclick="openCheckout('weekly')">Get Weekly — ₹49</button>
+      <button class="btn-cta-outline" onclick="openCheckout('monthly')">Get Monthly — ₹69</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Habit<span>Flow</span></div>
+      <div class="footer-tagline">Build habits that stick, month after month.</div>
+    </div>
+    <div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:hello@habitflow.in">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 HabitFlow · All rights reserved · Payments powered by Razorpay
+  </div>
+</footer>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal" onclick="closeOnOverlay(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <h2 id="modalTitle">Complete your order</h2>
+    <span class="modal-plan-badge" id="modalBadge">Weekly Tracker</span>
+
+    <div class="modal-price-display">
+      <span class="modal-price-label" id="modalPlanLabel">Weekly HabitFlow</span>
+      <span class="modal-price-amount" id="modalPriceAmount">₹49</span>
+    </div>
+
+    <div class="modal-form" id="modalForm">
+      <label for="custName">Your name</label>
+      <input type="text" id="custName" placeholder="Priya Sharma" autocomplete="name" />
+      <label for="custEmail">Email address</label>
+      <input type="email" id="custEmail" placeholder="priya@gmail.com" autocomplete="email" />
+      <label for="custPhone">Phone number</label>
+      <input type="tel" id="custPhone" placeholder="9876543210" autocomplete="tel" />
+
+      <button class="btn-pay" id="payBtn" onclick="initiatePayment()">
+        🔒 Pay securely with Razorpay
+      </button>
+      <p class="modal-secure">🔒 Encrypted &amp; secured by Razorpay · UPI, Cards, NetBanking accepted</p>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">🎉</div>
+      <h3>You're in!</h3>
+      <p>Check your email for the download link. Your HabitFlow tracker is ready to go.<br><br>
+      Any questions? Reach us at <strong>hello@habitflow.in</strong></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PLANS = {
+    weekly: {
+      name: 'Weekly Tracker',
+      label: 'Weekly HabitFlow',
+      price: 49,
+      amountPaise: 4900,
+      display: '₹49'
+    },
+    monthly: {
+      name: 'Monthly Tracker',
+      label: 'Full Monthly HabitFlow',
+      price: 69,
+      amountPaise: 6900,
+      display: '₹69'
+    }
+  };
+
+  let currentPlan = null;
+
+  function openCheckout(planKey) {
+    currentPlan = PLANS[planKey];
+    document.getElementById('modalTitle').textContent = 'Complete your order';
+    document.getElementById('modalBadge').textContent = currentPlan.name;
+    document.getElementById('modalPlanLabel').textContent = currentPlan.label;
+    document.getElementById('modalPriceAmount').textContent = currentPlan.display;
+    document.getElementById('modalForm').classList.remove('hidden');
+    document.getElementById('successScreen').classList.remove('active');
+    document.getElementById('checkoutModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkoutModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closeOnOverlay(e) {
+    if (e.target === document.getElementById('checkoutModal')) closeCheckout();
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function initiatePayment() {
+    const name = document.getElementById('custName').value.trim();
+    const email = document.getElementById('custEmail').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+
+    if (!name || !email || !phone) {
+      alert('Please fill in all details to continue.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    if (!/^\d{10}$/.test(phone)) {
+      alert('Please enter a valid 10-digit phone number.');
+      return;
+    }
+
+    const btn = document.getElementById('payBtn');
+    btn.disabled = true;
+    btn.textContent = 'Opening payment...';
+
+    // IMPORTANT: Replace 'rzp_test_YOUR_KEY_HERE' with your actual Razorpay Key ID
+    // Get it from https://dashboard.razorpay.com/app/keys
+    const options = {
+      key: 'rzp_test_YOUR_KEY_HERE', // ← Replace with your Razorpay Key ID
+      amount: currentPlan.amountPaise,
+      currency: 'INR',
+      name: 'HabitFlow',
+      description: currentPlan.name,
+      image: '',
+      prefill: {
+        name: name,
+        email: email,
+        contact: phone
+      },
+      notes: {
+        plan: currentPlan.name
+      },
+      theme: {
+        color: '#1E1B4B'
+      },
+      handler: function(response) {
+        // Payment successful
+        // response.razorpay_payment_id contains the payment ID
+        // In production: send response to your server to verify & deliver product
+        console.log('Payment ID:', response.razorpay_payment_id);
+        showSuccess(name, email);
+      },
+      modal: {
+        ondismiss: function() {
+          btn.disabled = false;
+          btn.innerHTML = '🔒 Pay securely with Razorpay';
+        }
+      }
+    };
+
+    try {
+      const rzp = new Razorpay(options);
+      rzp.on('payment.failed', function(response) {
+        alert('Payment failed: ' + response.error.description + '. Please try again.');
+        btn.disabled = false;
+        btn.innerHTML = '🔒 Pay securely with Razorpay';
+      });
+      rzp.open();
+    } catch(e) {
+      alert('Could not open payment window. Please check your Razorpay Key ID is configured.');
+      btn.disabled = false;
+      btn.innerHTML = '🔒 Pay securely with Razorpay';
+    }
+  }
+
+  function showSuccess(name, email) {
+    document.getElementById('modalForm').classList.add('hidden');
+    const ss = document.getElementById('successScreen');
+    ss.innerHTML = `
+      <div class="success-icon">🎉</div>
+      <h3>You're all set, ${name.split(' ')[0]}!</h3>
+      <p>Your HabitFlow tracker link has been sent to <strong>${email}</strong>.<br><br>
+      Check your inbox (and spam folder just in case).<br><br>
+      Questions? Email us at <strong>hello@habitflow.in</strong></p>
+    `;
+    ss.classList.add('active');
+  }
+</script>
+</body>
+</html>
